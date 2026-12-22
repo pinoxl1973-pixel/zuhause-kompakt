@@ -2,7 +2,7 @@
 
 ![Zuhause Kompakt](bilder/vorschau.png)
 
-Ein fertiges Dashboard, das sich **von selbst baut**: Es liest deine Räume und Geräte aus Home Assistant und ordnet alles übersichtlich an. Du musst keine Gerätenamen eintippen und brauchst **kein HACS**.
+Ein fertiges Dashboard, das sich **von selbst baut**: Es liest deine Räume und Geräte aus Home Assistant und ordnet alles übersichtlich an. Du musst keine Gerätenamen eintippen. Installieren geht mit wenigen Klicks über den **Marketplace** von Home Assistant.
 
 **Seiten:**
 - **Übersicht:** Begrüßung mit Datum, Wetter, wer zu Hause ist, „Alle Lichter aus“, was gerade an oder offen ist
@@ -15,20 +15,28 @@ Seiten ohne passende Geräte werden automatisch weggelassen.
 
 ---
 
-## Einbauen (etwa 5 Minuten)
+## Einbauen
 
-### 1. Datei hochladen
-Kopiere `zuhause-kompakt.js` in den Ordner **`config/www/zuhause-kompakt/`** deines Home Assistant.
-(Zum Beispiel mit dem Add-on „File editor“ oder „Samba share“. Gibt es den Ordner `www` noch nicht, lege ihn an und starte Home Assistant einmal neu.)
+### Weg A: über den Marketplace (empfohlen, ab Home Assistant 2026.11)
+1. **Einstellungen → Marketplace**
+2. Oben rechts **Aus Link hinzufügen** und diesen Link eintragen:
+   `https://github.com/pinoxl1973-pixel/zuhause-kompakt`
+   (Beim ersten Mal fragt Home Assistant nach einer Verbindung mit GitHub. Dafür reicht ein kostenloses GitHub-Konto.)
+3. **Zuhause Kompakt** öffnen und auf **Installieren** klicken.
+4. Seite neu laden. Die Datei wird automatisch eingetragen, weiter mit **Dashboard anlegen** unten.
 
-### 2. Datei bekannt machen
-1. **Einstellungen → Dashboards**, oben rechts **⋮ → Ressourcen**
+Updates zeigt Home Assistant dann ganz normal unter **Einstellungen → Updates** an.
+
+### Weg B: von Hand (ohne GitHub-Konto)
+1. Kopiere `zuhause-kompakt.js` in den Ordner **`config/www/zuhause-kompakt/`** deines Home Assistant.
+   (Zum Beispiel mit dem Add-on „File editor“ oder „Samba share“. Gibt es den Ordner `www` noch nicht, lege ihn an und starte Home Assistant einmal neu.)
+2. **Einstellungen → Dashboards**, oben rechts **⋮ → Ressourcen**
    (Siehst du „Ressourcen“ nicht: Klicke unten links auf deinen Namen und schalte **Erweiterter Modus** ein.)
-2. **Ressource hinzufügen**
+3. **Ressource hinzufügen**
    - URL: `/local/zuhause-kompakt/zuhause-kompakt.js?v=1.1.0`
    - Typ: **JavaScript-Modul**
 
-### 3. Dashboard anlegen
+### Dashboard anlegen
 1. **Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf**
 2. Name, zum Beispiel „Zuhause“, und speichern
 3. Dashboard öffnen, oben rechts **✏️ (Bearbeiten) → ⋮ → Raw-Konfigurationseditor**
