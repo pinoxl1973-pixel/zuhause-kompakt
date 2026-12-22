@@ -1,0 +1,81 @@
+# Zuhause Kompakt – das deutsche Handy-Dashboard für Home Assistant
+
+![Zuhause Kompakt](bilder/vorschau.png)
+
+Ein fertiges Dashboard, das sich **von selbst baut**: Es liest deine Räume und Geräte aus Home Assistant und ordnet alles übersichtlich an. Du musst keine Gerätenamen eintippen und brauchst **kein HACS**.
+
+**Seiten:**
+- **Übersicht:** Begrüßung mit Datum, Wetter, wer zu Hause ist, „Alle Lichter aus“, was gerade an oder offen ist
+- **Räume:** jeder Raum mit seinen Geräten, Temperatur und Luftfeuchte oben
+- **Licht**, **Rollos**, **Klima** (mit Temperaturverlauf), **Kameras**
+
+Seiten ohne passende Geräte werden automatisch weggelassen.
+
+> **Kostenlos.** Gefällt dir das Dashboard? Dann freue ich mich über einen Kaffee: ☕ **[Spendier mir einen Kaffee](https://ko-fi.com/zuhausekompakt)**. Freiwillig, das Dashboard bleibt so oder so gratis.
+
+---
+
+## Einbauen (etwa 5 Minuten)
+
+### 1. Datei hochladen
+Kopiere `zuhause-kompakt.js` in den Ordner **`config/www/zuhause-kompakt/`** deines Home Assistant.
+(Zum Beispiel mit dem Add-on „File editor“ oder „Samba share“. Gibt es den Ordner `www` noch nicht, lege ihn an und starte Home Assistant einmal neu.)
+
+### 2. Datei bekannt machen
+1. **Einstellungen → Dashboards**, oben rechts **⋮ → Ressourcen**
+   (Siehst du „Ressourcen“ nicht: Klicke unten links auf deinen Namen und schalte **Erweiterter Modus** ein.)
+2. **Ressource hinzufügen**
+   - URL: `/local/zuhause-kompakt/zuhause-kompakt.js?v=1.1.0`
+   - Typ: **JavaScript-Modul**
+
+### 3. Dashboard anlegen
+1. **Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf**
+2. Name, zum Beispiel „Zuhause“, und speichern
+3. Dashboard öffnen, oben rechts **✏️ (Bearbeiten) → ⋮ → Raw-Konfigurationseditor**
+4. Alles löschen und das hier einfügen:
+
+```yaml
+strategy:
+  type: custom:zuhause-kompakt
+  titel: Unser Zuhause
+```
+
+5. Speichern, fertig. Einmal die Seite neu laden (in der App: nach unten ziehen).
+
+---
+
+## Wichtig: Räume anlegen
+Das Dashboard ordnet Geräte nach **Bereichen**. Unter **Einstellungen → Bereiche, Etiketten & Zonen** legst du deine Räume an und ordnest die Geräte zu. Neue Geräte erscheinen danach **automatisch** im Dashboard.
+
+## Anpassen (optional)
+
+```yaml
+strategy:
+  type: custom:zuhause-kompakt
+  titel: Familie Muster
+  personen: false             # Namen oben nicht anzeigen
+  nicht_verfuegbare: true     # auch Geräte mit "Nicht verfügbar" zeigen (Standard: aus)
+  alle_schalter: true         # auch Neben-Schalter von Lautsprechern, Tablets usw. (Standard: aus)
+  ausblenden:                 # einzelne Geräte weglassen
+    - switch.steckdose_test
+    - light.alte_lampe
+  bereiche_ausblenden:        # ganze Räume weglassen (Bereichs-ID)
+    - garage
+  bereiche_reihenfolge:       # diese Räume zuerst
+    - wohnzimmer
+    - kuche
+    - schlafzimmer
+```
+
+Die **Bereichs-ID** steht in der Adresszeile, wenn du unter „Bereiche“ einen Raum öffnest.
+
+## Fragen und Probleme
+- **„Custom element doesn't exist: zuhause-kompakt“:** Ressource (Schritt 2) fehlt oder die Seite wurde nicht neu geladen.
+- **Raum ist leer oder fehlt:** Den Geräten ist kein Bereich zugeordnet.
+- **Ein Gerät heißt doppelt, zum Beispiel „Bad Bad Licht“:** Benenne das Gerät in Home Assistant um. Der Raumname am Anfang wird automatisch weggelassen.
+
+## Danke ☕
+Ich baue „Zuhause Kompakt“ in meiner Freizeit. Wenn es dir Zeit spart, freue ich mich über eine kleine Spende: **[Spendier mir einen Kaffee](https://ko-fi.com/zuhausekompakt)**.
+Wünsche und Fehler gerne melden. Was oft gewünscht wird, kommt ins nächste Update.
+
+Lizenz: MIT (siehe LICENSE)
