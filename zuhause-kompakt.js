@@ -1,6 +1,6 @@
 /*
  * Zuhause Kompakt – deutsches Handy-Dashboard für Home Assistant
- * Version 1.1.0 (Gratis-Version)
+ * Version 1.1.1 (Gratis-Version)
  *
  * Baut das Dashboard automatisch aus deinen Bereichen (Räumen) und Geräten.
  * Nur eingebaute Karten von Home Assistant – kein HACS nötig.
@@ -20,7 +20,7 @@
  * Lizenz: MIT
  */
 
-const ZK_VERSION = "1.1.0";
+const ZK_VERSION = "1.1.1";
 
 // Diese Gerätearten kommen als Kacheln in die Räume (Reihenfolge = Anzeige)
 const ZK_RAUM_DOMAINS = ["light", "switch", "cover", "climate", "fan", "lock", "media_player", "vacuum", "humidifier", "valve", "input_boolean"];
