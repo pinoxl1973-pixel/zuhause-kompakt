@@ -33,7 +33,7 @@ Updates zeigt Home Assistant dann ganz normal unter **Einstellungen → Updates*
 2. **Einstellungen → Dashboards**, oben rechts **⋮ → Ressourcen**
    (Siehst du „Ressourcen“ nicht: Klicke unten links auf deinen Namen und schalte **Erweiterter Modus** ein.)
 3. **Ressource hinzufügen**
-   - URL: `/local/zuhause-kompakt/zuhause-kompakt.js?v=1.1.0`
+   - URL: `/local/zuhause-kompakt/zuhause-kompakt.js?v=1.1.1`
    - Typ: **JavaScript-Modul**
 
 ### Dashboard anlegen
