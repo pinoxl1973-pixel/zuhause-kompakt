@@ -1,6 +1,6 @@
 /*
  * Zuhause Kompakt – deutsches Handy-Dashboard für Home Assistant
- * Version 1.1.2
+ * Version 1.1.3
  *
  * Eine Dashboard-Strategie: Sie baut das Dashboard beim Öffnen automatisch
  * aus deinen Bereichen (Räumen) und Geräten zusammen.
@@ -24,7 +24,7 @@
  * Lizenz: MIT
  */
 
-const ZK_VERSION = "1.1.2";
+const ZK_VERSION = "1.1.3";
 
 // Diese Gerätearten kommen als Kacheln in die Räume (Reihenfolge = Anzeige)
 const ZK_RAUM_DOMAINS = ["light", "switch", "cover", "climate", "fan", "lock", "media_player", "vacuum", "humidifier", "valve", "input_boolean"];
@@ -245,9 +245,33 @@ class ZuhauseKompaktStrategy {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("ll-strategy-dashboard-zuhause-kompakt")) {
-  customElements.define("ll-strategy-dashboard-zuhause-kompakt", class extends HTMLElement {
-    static async generate(config, hass) { return ZuhauseKompaktStrategy.generate(config, hass); }
-  });
+// Häufiger Einsteiger-Fehler: Der Code wurde in eine einzelne Ansicht (Seite) eingefügt statt ins ganze Dashboard.
+// Dann zeigen wir die Übersicht trotzdem an – mit einem Hinweis, wie man das komplette Dashboard bekommt.
+class ZuhauseKompaktViewStrategy {
+  static async generate(config, hass) {
+    config = config || {};
+    const view = zkUebersicht(zkSammeln(config, hass), hass, config);
+    view.sections.unshift({ type: "grid", column_span: 3, cards: [{ type: "markdown", content:
+      "**Hinweis von Zuhause Kompakt:** Der Code steckt gerade in einer einzelnen Ansicht. " +
+      "So bekommst du das komplette Dashboard mit allen Seiten (Räume, Licht, Rollos, Klima …):\n\n" +
+      "1. Oben rechts ✏️ → ⋮ → **Raw-Konfigurationseditor**\n" +
+      "2. Alles löschen und nur das einfügen:\n\n" +
+      "```\nstrategy:\n  type: custom:zuhause-kompakt\n```\n" +
+      "3. Speichern." }] });
+    return view;
+  }
+}
+
+if (typeof customElements !== "undefined") {
+  if (!customElements.get("ll-strategy-dashboard-zuhause-kompakt")) {
+    customElements.define("ll-strategy-dashboard-zuhause-kompakt", class extends HTMLElement {
+      static async generate(config, hass) { return ZuhauseKompaktStrategy.generate(config, hass); }
+    });
+  }
+  if (!customElements.get("ll-strategy-view-zuhause-kompakt")) {
+    customElements.define("ll-strategy-view-zuhause-kompakt", class extends HTMLElement {
+      static async generate(config, hass) { return ZuhauseKompaktViewStrategy.generate(config, hass); }
+    });
+  }
   console.info("%c ZUHAUSE KOMPAKT %c " + ZK_VERSION, "background:#2b6cb0;color:#fff;padding:2px 6px;border-radius:3px", "");
 }
