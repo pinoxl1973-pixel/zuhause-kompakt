@@ -79,6 +79,7 @@ Die **Bereichs-ID** steht in der Adresszeile, wenn du unter „Bereiche“ einen
 
 ## Fragen und Probleme
 - **„Timeout waiting for strategy element …“ oder „Custom element doesn't exist: zuhause-kompakt“:** Die Datei ist noch nicht geladen. Seite neu laden; in der Handy-App: **Einstellungen → Companion App → Fehlerbehebung → Frontend-Cache zurücksetzen**. Bei Weg B prüfen, ob die Ressource eingetragen ist.
+- **Der Code wurde beim Kopieren zu einer Zeile zusammengezogen** (passiert oft aus Facebook oder WhatsApp): Diese eine Zeile funktioniert genauso: `strategy: {type: custom:zuhause-kompakt}`
 - **Es erscheint nur eine Seite mit einem Hinweis:** Der Code steckt in einer einzelnen Ansicht statt im ganzen Dashboard. Im **Raw-Konfigurationseditor** des Dashboards alles löschen und nur die drei Zeilen aus „Dashboard anlegen“ einfügen.
 - **Raum ist leer oder fehlt:** Den Geräten ist kein Bereich zugeordnet.
 - **Ein Gerät heißt doppelt, zum Beispiel „Bad Bad Licht“:** Benenne das Gerät in Home Assistant um. Der Raumname am Anfang wird automatisch weggelassen.
