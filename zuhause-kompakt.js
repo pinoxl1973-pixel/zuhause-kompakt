@@ -257,7 +257,7 @@ class ZuhauseKompaktViewStrategy {
       "1. Oben rechts ✏️ → ⋮ → **Raw-Konfigurationseditor**\n" +
       "2. Alles löschen und nur das einfügen:\n\n" +
       "```\nstrategy:\n  type: custom:zuhause-kompakt\n```\n" +
-      "3. Speichern." }] });
+      "Danach **speichern** – fertig." }] });
     return view;
   }
 }
