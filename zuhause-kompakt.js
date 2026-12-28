@@ -1,11 +1,15 @@
 /*
  * Zuhause Kompakt – deutsches Handy-Dashboard für Home Assistant
- * Version 1.1.1 (Gratis-Version)
+ * Version 1.1.2
  *
- * Baut das Dashboard automatisch aus deinen Bereichen (Räumen) und Geräten.
- * Nur eingebaute Karten von Home Assistant – kein HACS nötig.
+ * Eine Dashboard-Strategie: Sie baut das Dashboard beim Öffnen automatisch
+ * aus deinen Bereichen (Räumen) und Geräten zusammen.
+ * - nutzt nur eingebaute Karten von Home Assistant
+ * - liest nur, was Home Assistant ohnehin ans Dashboard gibt (hass.states/entities/devices/areas)
+ * - keine Netzwerkzugriffe, nichts wird gespeichert, kein nachgeladener Code
+ * - geschaltet wird nur, wenn du selbst eine Kachel antippst
  *
- * Einbinden: siehe ANLEITUNG.md
+ * Einbinden: siehe README.md (Marketplace oder von Hand), dann im Dashboard:
  *   strategy:
  *     type: custom:zuhause-kompakt
  *     # optional:
@@ -20,22 +24,15 @@
  * Lizenz: MIT
  */
 
-const ZK_VERSION = "1.1.1";
+const ZK_VERSION = "1.1.2";
 
 // Diese Gerätearten kommen als Kacheln in die Räume (Reihenfolge = Anzeige)
 const ZK_RAUM_DOMAINS = ["light", "switch", "cover", "climate", "fan", "lock", "media_player", "vacuum", "humidifier", "valve", "input_boolean"];
-const ZK_LICHT_FEATURES = [{ type: "light-brightness" }];
-const ZK_ROLLO_FEATURES = [{ type: "cover-open-close" }];
-const ZK_KLIMA_FEATURES = [{ type: "target-temperature" }];
 const ZK_OFFEN_KLASSEN = ["window", "door", "garage_door", "opening"];
 
-function zkGruss() {
-  const h = new Date().getHours();
-  if (h < 5) return "Gute Nacht";
-  if (h < 11) return "Guten Morgen";
-  if (h < 14) return "Hallo";
-  if (h < 18) return "Guten Tag";
-  return "Guten Abend";
+// Jinja-Liste aus Entitäts-IDs, z. B. ['light.a','light.b'] (IDs enthalten nur a-z, 0-9, _ und .)
+function zkJinjaListe(ids) {
+  return "[" + ids.map(id => "'" + id + "'").join(",") + "]";
 }
 
 // Daten aus Home Assistant sammeln
@@ -92,9 +89,9 @@ function zkKurzname(name, bereichName) {
 
 function zkKachel(e, bereichName) {
   const k = { type: "tile", entity: e.id, name: zkKurzname(e.name, bereichName) };
-  if (e.domain === "light") { k.features = ZK_LICHT_FEATURES; k.features_position = "inline"; }
-  if (e.domain === "cover") { k.features = ZK_ROLLO_FEATURES; k.features_position = "inline"; }
-  if (e.domain === "climate") { k.features = ZK_KLIMA_FEATURES; k.grid_options = { columns: 12 }; }
+  if (e.domain === "light") { k.features = [{ type: "light-brightness" }]; k.features_position = "inline"; }
+  if (e.domain === "cover") { k.features = [{ type: "cover-open-close" }]; k.features_position = "inline"; }
+  if (e.domain === "climate") { k.features = [{ type: "target-temperature" }]; k.grid_options = { columns: 12 }; }
   if (e.domain === "media_player") k.grid_options = { columns: 12 };
   return k;
 }
@@ -120,6 +117,12 @@ function zkUebersicht(d, hass, config) {
   const lichter = eintraege.filter(e => e.domain === "light");
   const offen = eintraege.filter(e => e.domain === "binary_sensor" && ZK_OFFEN_KLASSEN.includes(e.klasse));
 
+  // Gezählt werden genau die Lampen und Fenster/Türen, die das Dashboard auch zeigt
+  // (ohne versteckte, ausgeblendete oder nicht verfügbare).
+  const zaehlen =
+    "{% set an = " + zkJinjaListe(lichter.map(e => e.id)) + " | select('is_state','on') | list | count %}" +
+    "{% set auf = " + zkJinjaListe(offen.map(e => e.id)) + " | select('is_state','on') | list | count %}";
+
   const begruessung = {
     type: "markdown",
     text_only: true,
@@ -129,8 +132,7 @@ function zkUebersicht(d, hass, config) {
       "{% set tage = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'] %}" +
       "{% set monate = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'] %}" +
       "{{ tage[now().weekday()] }}, {{ now().day }}. {{ monate[now().month - 1] }} {{ now().year }}\n\n" +
-      "{% set an = states.light | selectattr('state','eq','on') | list | count %}" +
-      "{% set auf = states.binary_sensor | selectattr('attributes.device_class','defined') | selectattr('attributes.device_class','in',['window','door','garage_door','opening']) | selectattr('state','eq','on') | list | count %}" +
+      zaehlen +
       "💡 {{ an }} {{ 'Licht' if an == 1 else 'Lichter' }} an" +
       "{% if auf > 0 %} · 🪟 {{ auf }} offen{% else %} · ✅ alles zu{% endif %}",
   };
@@ -154,9 +156,7 @@ function zkUebersicht(d, hass, config) {
   if (offen.length) status.push({ type: "entity-filter", entities: offen.map(e => e.id), conditions: [{ state: "on" }],
     card: { type: "entities", title: "Offen" }, show_empty: false });
   status.push({ type: "markdown", text_only: true, content:
-    "{% set an = states.light | selectattr('state','eq','on') | list | count %}" +
-    "{% set auf = states.binary_sensor | selectattr('attributes.device_class','defined') | selectattr('attributes.device_class','in',['window','door','garage_door','opening']) | selectattr('state','eq','on') | list | count %}" +
-    "{% if an == 0 and auf == 0 %}Alles aus und zu. 👍{% endif %}" });
+    zaehlen + "{% if an == 0 and auf == 0 %}Alles aus und zu. 👍{% endif %}" });
 
   const sections = [{ type: "grid", cards: oben }];
   if (schnell.length > 1) sections.push({ type: "grid", cards: schnell });
@@ -228,18 +228,20 @@ function zkKameras(d) {
       ...kams.map(e => ({ type: "picture-entity", entity: e.id, show_state: false, grid_options: { columns: 12 } }))] }] };
 }
 
+// Home Assistant ruft generate() auf und bekommt die fertigen Seiten (views) zurück.
 class ZuhauseKompaktStrategy {
   static async generate(config, hass) {
-    const d = zkSammeln(config || {}, hass);
+    config = config || {};
+    const d = zkSammeln(config, hass);
     const views = [
-      zkUebersicht(d, hass, config || {}),
+      zkUebersicht(d, hass, config),
       zkRaeume(d),
       zkNurDomain(d, "light", "Licht", "licht", "mdi:lightbulb-group"),
       zkNurDomain(d, "cover", "Rollos", "rollos", "mdi:blinds-horizontal"),
       zkKlima(d),
       zkKameras(d),
     ].filter(Boolean);
-    return { title: (config && config.titel) || "Zuhause", views };
+    return { title: config.titel || "Zuhause", views };
   }
 }
 
