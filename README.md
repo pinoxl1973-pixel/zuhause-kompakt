@@ -33,7 +33,7 @@ Updates zeigt Home Assistant dann ganz normal unter **Einstellungen → Updates*
 2. **Einstellungen → Dashboards**, oben rechts **⋮ → Ressourcen**
    (Siehst du „Ressourcen“ nicht: Klicke unten links auf deinen Namen und schalte **Erweiterter Modus** ein.)
 3. **Ressource hinzufügen**
-   - URL: `/local/zuhause-kompakt/zuhause-kompakt.js?v=1.1.2`
+   - URL: `/local/zuhause-kompakt/zuhause-kompakt.js?v=1.1.3`
    - Typ: **JavaScript-Modul**
 
 ### Dashboard anlegen
@@ -78,7 +78,8 @@ strategy:
 Die **Bereichs-ID** steht in der Adresszeile, wenn du unter „Bereiche“ einen Raum öffnest.
 
 ## Fragen und Probleme
-- **„Custom element doesn't exist: zuhause-kompakt“:** Ressource (Schritt 2) fehlt oder die Seite wurde nicht neu geladen.
+- **„Timeout waiting for strategy element …“ oder „Custom element doesn't exist: zuhause-kompakt“:** Die Datei ist noch nicht geladen. Seite neu laden; in der Handy-App: **Einstellungen → Companion App → Fehlerbehebung → Frontend-Cache zurücksetzen**. Bei Weg B prüfen, ob die Ressource eingetragen ist.
+- **Es erscheint nur eine Seite mit einem Hinweis:** Der Code steckt in einer einzelnen Ansicht statt im ganzen Dashboard. Im **Raw-Konfigurationseditor** des Dashboards alles löschen und nur die drei Zeilen aus „Dashboard anlegen“ einfügen.
 - **Raum ist leer oder fehlt:** Den Geräten ist kein Bereich zugeordnet.
 - **Ein Gerät heißt doppelt, zum Beispiel „Bad Bad Licht“:** Benenne das Gerät in Home Assistant um. Der Raumname am Anfang wird automatisch weggelassen.
 
