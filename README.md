@@ -19,10 +19,10 @@ Seiten ohne passende Geräte werden automatisch weggelassen.
 
 ### Weg A: über den Marketplace (empfohlen, ab Home Assistant 2026.11)
 1. **Einstellungen → Marketplace**
-2. Oben rechts **Aus Link hinzufügen** und diesen Link eintragen:
-   `https://github.com/pinoxl1973-pixel/zuhause-kompakt`
+2. In der Suche **Zuhause Kompakt** eingeben.
    (Beim ersten Mal fragt Home Assistant nach einer Verbindung mit GitHub. Dafür reicht ein kostenloses GitHub-Konto.)
 3. **Zuhause Kompakt** öffnen und auf **Installieren** klicken.
+   (Wird es nicht gefunden: oben rechts **Aus Link hinzufügen** und `https://github.com/pinoxl1973-pixel/zuhause-kompakt` eintragen.)
 4. Seite neu laden. Die Datei wird automatisch eingetragen, weiter mit **Dashboard anlegen** unten.
 
 Updates zeigt Home Assistant dann ganz normal unter **Einstellungen → Updates** an.
